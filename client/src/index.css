@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.hero-outline-text {
+  -webkit-text-stroke: 1.5px rgba(10, 77, 60, 0.14);
+  color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes bms-shoe-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-16px) rotate(-1deg); }
+}
+
+@keyframes bms-shoe-enter {
+  0% { opacity: 0; transform: translateX(70px) scale(0.9) rotate(8deg); }
+  100% { opacity: 1; transform: translateX(0) scale(1) rotate(0deg); }
+}
+
+@keyframes bms-fade-up {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bms-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bms-shadow-pulse {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.22; }
+  50% { transform: translateX(-50%) scaleX(0.78); opacity: 0.12; }
+}
+
+@keyframes bms-snowfall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--snow-opacity, 0.85); }
+  85% { opacity: var(--snow-opacity, 0.85); }
+  100% { transform: translate3d(var(--snow-drift, 32px), var(--snow-fall, 900px), 0) rotate(360deg); opacity: 0.15; }
+}
+
+.animate-shoe-float {
+  animation: bms-shoe-float 5s ease-in-out infinite;
+}
+
+.animate-shoe-enter {
+  animation: bms-shoe-enter 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-fade-up {
+  animation: bms-fade-up 0.55s ease-out both;
+}
+
+.animate-spin-slow {
+  animation: bms-spin-slow 34s linear infinite;
+}
+
+.animate-shadow-pulse {
+  animation: bms-shadow-pulse 5s ease-in-out infinite;
+}
+
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -44px;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  user-select: none;
+  animation-name: bms-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.shoe-card-hover {
+  transition: transform 260ms cubic-bezier(0.2, 0, 0, 1), box-shadow 260ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease;
+}
+
+.shoe-card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 30px -16px rgba(10, 77, 60, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shoe-float,
+  .animate-shoe-enter,
+  .animate-fade-up,
+  .animate-spin-slow,
+  .animate-shadow-pulse,
+  .snowflake {
+    animation: none !important;
+  }
+}

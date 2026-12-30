@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" rx="16" fill="#EDF2EE"/>
+  <circle cx="120" cy="124" r="88" fill="#D1F2E4" opacity="0.65"/>
+  <g transform="rotate(-10 120 128)">
+    <rect x="92" y="26" width="56" height="18" rx="5" fill="#FFDCBC" stroke="#845419" stroke-width="3"/>
+    <rect x="80" y="44" width="80" height="28" rx="6" fill="#845419"/>
+    <rect x="74" y="72" width="92" height="136" rx="16" fill="#0A4D3C"/>
+    <rect x="84" y="96" width="72" height="84" rx="8" fill="#FFFFFF"/>
+    <rect x="84" y="96" width="72" height="20" rx="8" fill="#FFDCBC"/>
+    <text x="120" y="136" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0A4D3C" text-anchor="middle">SHOE</text>
+    <text x="120" y="158" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0A4D3C" text-anchor="middle">SHINER</text>
+    <rect x="100" y="166" width="40" height="4" rx="2" fill="#845419"/>
+  </g>
+  <g fill="#845419">
+    <path d="M52 48l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>
+    <path d="M196 118l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+    <circle cx="190" cy="62" r="6" fill="#0A4D3C"/>
+    <circle cx="52" cy="182" r="5" fill="#0A4D3C"/>
+  </g>
+</svg>
