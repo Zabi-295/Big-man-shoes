@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../Header';
 import { useCart } from '../../context/CartContext';
@@ -19,19 +19,19 @@ export const FALLBACK_HERO = [
     sku: 'mayfair-oxford',
     eyebrow: 'EXECUTIVE FORMAL · -25% OFF',
     titleLead: 'MAYFAIR',
-    titleAccent: 'CAP-TOE OXFORu',
+    titleAccent: 'CAP-TOE OXFORD',
     desc: 'Full-grain Italian calfskin with Goodyear welt durability and complimentary cedar care gift box.',
     price: 18000,
     compare: 24000,
     img: '/images/mayfair-1.jpg',
-    thumbLabel: 'MAYFAIR OXFORu',
+    thumbLabel: 'MAYFAIR OXFORD',
   },
   {
     sku: 'metro-court',
-    eyebrow: 'BESTSELLER · WIuE FIT',
+    eyebrow: 'BESTSELLER • WIuE FIT',
     titleLead: 'METRO',
     titleAccent: 'COURT LOW',
-    desc: 'Crisp everyday court leather with zero-break-in memory foam collar and extended US 8–15 sizing.',
+    desc: 'Crisp everyday court leather with zero-break-in memory foam collar and extended US sizing.',
     price: 13500,
     compare: 0,
     img: '/images/court-1.jpg',
@@ -40,19 +40,21 @@ export const FALLBACK_HERO = [
   {
     sku: 'trail-stride',
     eyebrow: 'ALL-TERRAIN GRIP · -15% OFF',
-    titleLead: 'RIuGE',
+    titleLead: 'RIDGE',
     titleAccent: 'TRAIL TRAINER',
     desc: 'High-traction Vibram-style lugs and reinforced heel counter engineered for wet city streets and trails.',
     price: 12750,
     compare: 15000,
     img: '/images/trail-hero.jpg',
-    thumbLabel: 'RIuGE TRAIL',
+    thumbLabel: 'RIDGE TRAIL',
   },
 ];
 
 export default function HeroSection({ slides }) {
   const items = slides && slides.length ? slides : FALLBACK_HERO;
   const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef(null);
   const { addItem } = useCart();
 
   useEffect(() => {
@@ -78,6 +80,14 @@ export default function HeroSection({ slides }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [prev, next]);
 
+  useEffect(() => {
+    if (paused || items.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIdx((i) => (i + 1) % items.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [paused, items.length, activeIdx]);
+
   const s = items[activeIdx] || items[0];
 
   const handleShopNow = () => {
@@ -95,14 +105,29 @@ export default function HeroSection({ slides }) {
   };
 
   return (
-    <section className="relative bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+    <section
+      className="relative bg-surface-container-lowest border-b border-outline-variant overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; setPaused(true); }}
+      onTouchEnd={(e) => {
+        const start = touchStartX.current;
+        if (start != null) {
+          const dx = e.changedTouches[0].clientX - start;
+          if (dx > 40) prev();
+          if (dx < -40) next();
+        }
+        touchStartX.current = null;
+        setPaused(false);
+      }}
+    >
       <div aria-hidden="true" className="pointer-events-none absolute right-[10%] top-[44%] -translate-y-1/2 w-[540px] h-[440px] rounded-full bg-primary-container/70 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute right-[20%] top-[52%] -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-secondary-container/60 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-gutter-xl pt-gutter-md pb-gutter-lg relative z-10">
+      <div className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl pt-gutter-md pb-gutter-lg relative z-10">
         <Header variant="hero" />
 
-        <div className="relative py-gutter-xl md:py-12">
+        <div className="relative py-gutter-lg sm:py-gutter-xl md:py-12">
           <div aria-hidden="true" className="select-none pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
             <span className="hero-outline-text font-headline text-[120px] md:text-[185px] tracking-widest uppercase whitespace-nowrap leading-none">
               BIG MAN
@@ -126,7 +151,7 @@ export default function HeroSection({ slides }) {
             <span className="material-symbols-outlined text-[36px]">chevron_right</span>
           </button>
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center lg:px-12">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-md sm:gap-gutter-lg items-center lg:px-12">
             <div key={`text-${s.sku}`} className="lg:col-span-5 flex flex-col gap-gutter-md animate-fade-up">
               <span className="font-label text-label-md text-primary uppercase flex items-center gap-2 flex-wrap">
                 <span>{s.eyebrow}</span>
@@ -153,19 +178,11 @@ export default function HeroSection({ slides }) {
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex items-center justify-center" data-testid="hero-shoe-showcase">
-              <div className="relative w-full max-w-xl aspect-[16/10] flex items-center justify-center">
+            <div className="lg:col-span-7 flex items-center justify-center mt-gutter-sm lg:mt-0" data-testid="hero-shoe-showcase">
+              <div className="relative w-full max-w-[280px] sm:max-w-md lg:max-w-xl aspect-[4/3] sm:aspect-[16/10] flex items-center justify-center">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute w-48 h-48 sm:w-80 sm:h-80 md:w-[360px] md:h-[360px] rounded-full bg-gradient-to-br from-primary-container/80 to-secondary-container/50 border border-primary/10"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute w-56 h-56 sm:w-[340px] sm:h-[340px] md:w-[410px] md:h-[410px] rounded-full border-2 border-dashed border-primary/25 animate-spin-slow"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2 sm:bottom-4 left-1/2 w-40 sm:w-64 h-6 rounded-full bg-primary/25 blur-md animate-shadow-pulse"
+                  className="pointer-events-none absolute inset-x-[10%] bottom-3 sm:bottom-6 h-10 sm:h-14 rounded-full bg-on-surface/10 blur-xl animate-shadow-pulse"
                 />
 
                 <Link
@@ -180,7 +197,7 @@ export default function HeroSection({ slides }) {
                       <img
                         src={s.img}
                         alt={`${s.titleLead} ${s.titleAccent}`}
-                        className="w-11/12 h-full object-contain mix-blend-multiply transition-transform duration-surface-enter hover:scale-[1.06]"
+                        className="w-full h-full object-contain drop-shadow-2xl transition-transform duration-surface-enter hover:scale-[1.04]"
                       />
                     </div>
                   </div>
@@ -230,7 +247,7 @@ export default function HeroSection({ slides }) {
                 <img
                   src={item.img}
                   alt={item.thumbLabel}
-                  className={`h-16 w-full object-contain mix-blend-multiply transition-transform duration-300 ${
+                  className={`h-16 w-full object-contain transition-transform duration-300 ${
                     isActive ? 'scale-110' : 'group-hover:scale-105'
                   }`}
                 />

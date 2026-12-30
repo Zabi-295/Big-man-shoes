@@ -24,7 +24,7 @@ export default function CategoryStrip({ categories }) {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-gutter-xl py-gutter-xl">
+    <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg sm:py-gutter-xl">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
         {tiles.map((c) => (
           <SectionLink key={c.label} href={c.href} className={cardClasses(c.variant)}>

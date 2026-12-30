@@ -40,14 +40,14 @@ export default function Header({ variant = 'hero' }) {
 
   const headerContent = (
     <>
-      <header className="flex items-center justify-between gap-gutter-md py-gutter-sm">
-        <Link to="/" className="flex items-center gap-gutter-sm shrink-0 min-w-0" aria-label="Big Man Shoes Home">
-          <img src={settings.logoIcon || '/logo/logo-icon.png'} alt={`${settings.storeName} emblem`} className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
+      <header className="flex items-center justify-between gap-2 sm:gap-gutter-md py-gutter-sm">
+        <Link to="/" className="flex items-center gap-2 sm:gap-gutter-sm shrink min-w-0" aria-label="Big Man Shoes Home">
+          <img src={settings.logoIcon || '/logo/logo-icon.png'} alt={`${settings.storeName} emblem`} className="h-9 w-9 sm:h-12 sm:w-12 object-contain shrink-0" />
           <div className="flex flex-col min-w-0">
-            <span className="font-headline text-base sm:text-title-md text-on-surface tracking-tight leading-tight truncate max-w-[150px] sm:max-w-none">
+            <span className="font-headline text-[13px] sm:text-title-md text-on-surface tracking-tight leading-tight truncate max-w-[118px] min-[420px]:max-w-[170px] sm:max-w-none">
               {String(settings.storeName || 'BIG MAN SHOES').toUpperCase()}
             </span>
-            <span className="font-label text-[9px] sm:text-[10px] tracking-[0.2em] text-secondary leading-tight mt-0.5 truncate max-w-[150px] sm:max-w-none">
+            <span className="font-label text-[8px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.2em] text-secondary leading-tight mt-0.5 truncate max-w-[118px] min-[420px]:max-w-[170px] sm:max-w-none">
               {settings.storeSlogan}
             </span>
           </div>
@@ -72,7 +72,7 @@ export default function Header({ variant = 'hero' }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-gutter-sm shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-gutter-sm shrink-0">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -86,7 +86,7 @@ export default function Header({ variant = 'hero' }) {
             type="button"
             onClick={openCart}
             aria-label="Open shopping bag"
-            className="inline-flex items-center gap-1.5 bg-primary text-on-primary px-2.5 sm:px-gutter-md py-2 rounded font-body text-label-md sm:text-label-lg hover:bg-secondary transition-colors duration-state-change"
+            className="inline-flex items-center gap-1 sm:gap-1.5 bg-primary text-on-primary px-2 sm:px-gutter-md py-2 rounded font-body text-label-md sm:text-label-lg hover:bg-secondary transition-colors duration-state-change"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
               shopping_bag

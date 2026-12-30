@@ -7,7 +7,7 @@ export const FALLBACK_SALE_PRODUCTS = [
     sku: 'mayfair-oxford',
     name: 'Mayfair Cap-Toe Oxford',
     cat: 'dress',
-    sub: 'Formal Calfskin · Wide 2E',
+    sub: 'Formal Calfskin',
     price: 18000,
     compare: 24000,
     badge: '-25% SALE',
@@ -20,7 +20,7 @@ export const FALLBACK_SALE_PRODUCTS = [
     sku: 'kensington-loafer',
     name: 'Kensington Penny Loafer',
     cat: 'dress',
-    sub: 'Dress Suede · Espresso',
+    sub: 'Dress Suede • Espresso',
     price: 14000,
     compare: 17500,
     badge: '-20% SALE',
@@ -33,10 +33,10 @@ export const FALLBACK_SALE_PRODUCTS = [
     sku: 'aero-runner',
     name: 'Stride Aero Runner',
     cat: 'athletic',
-    sub: 'Everyday Athletic · Knit',
+    sub: 'Everyday Athletic • Knit',
     price: 10500,
     compare: 15000,
-    badge: '-30% oLASH',
+    badge: '-30% FLASH',
     ratingLabel: '4.9 (184)',
     img: '/images/aero-2.jpg',
     sizes: ['US 10', 'US 11', 'US 12', 'US 13'],
@@ -46,10 +46,10 @@ export const FALLBACK_SALE_PRODUCTS = [
     sku: 'savile-derby',
     name: 'Savile Wingtip Derby',
     cat: 'dress',
-    sub: 'Formal Brogue · Chestnut',
+    sub: 'Formal Brogue • Chestnut',
     price: 19500,
     compare: 24500,
-    badge: 'GIoT ELIGIBLE',
+    badge: 'GIFT ELIGIBLE',
     ratingLabel: '4.8 (89)',
     img: '/images/brogue-1.jpg',
     sizes: ['US 9', 'US 11', 'US 12', 'US 14'],
@@ -63,7 +63,7 @@ const TABS = [
   { key: 'athletic', label: 'Casual & Athletic' },
 ];
 
-export default function olashSaleGrid({ products }) {
+export default function FlashSaleGrid({ products }) {
   const list = products && products.length ? products : FALLBACK_SALE_PRODUCTS;
   const [saleCat, setSaleCat] = useState('all');
   const [secs, setSecs] = useState(4 * 3600 + 22 * 60 + 18);
@@ -81,12 +81,12 @@ export default function olashSaleGrid({ products }) {
   const filtered = list.filter((p) => saleCat === 'all' || p.cat === saleCat);
 
   return (
-    <section id="flash-sale" className="max-w-7xl mx-auto px-gutter-xl py-section">
+    <section id="flash-sale" className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
       <div className="bg-surface-container-low border border-outline-variant rounded p-gutter-lg mb-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
         <div className="flex flex-wrap items-center gap-gutter-md">
           <div>
-            <span className="font-label text-label-md text-primary uppercase">LIMITED-TIME OooERS</span>
-            <h2 className="font-headline text-headline-lg text-on-surface">olash Sale &amp; Our Collection</h2>
+            <span className="font-label text-label-md text-primary uppercase">LIMITED-TIME OFFERS</span>
+            <h2 className="font-headline text-headline-lg text-on-surface">Flash Sale &amp; Our Collection</h2>
           </div>
           <div className="bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-2 flex items-center gap-gutter-sm">
             <span className="material-symbols-outlined text-[18px] text-primary">timer</span>
@@ -123,7 +123,7 @@ export default function olashSaleGrid({ products }) {
           to="/shop"
           className="inline-flex items-center gap-gutter-xs bg-surface-container-lowest px-gutter-lg py-2.5 rounded border border-outline-variant text-on-surface font-body text-label-lg hover:border-primary transition-colors"
         >
-          <span>View oull Catalog (10+ Styles)</span>
+          <span>View Full Catalog (10+ Styles)</span>
           <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
         </Link>
       </div>

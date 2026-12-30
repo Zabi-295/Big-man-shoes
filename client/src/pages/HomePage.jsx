@@ -6,14 +6,16 @@ import CategoryStrip from '../components/home/CategoryStrip';
 import BestSellers from '../components/home/BestSellers';
 import EngineeringSection from '../components/home/EngineeringSection';
 import PromisesStrip from '../components/home/PromisesStrip';
+import ProductCard from '../components/ProductCard';
+import { FALLBACK_SALE_PRODUCTS } from '../components/home/FlashSaleGrid';
 import { useStore } from '../context/StoreContext';
 
 const FALLBACK_SPOTLIGHT = [
-  { sku: 'aero-runner', name: 'Stride Aero Runner', sub: 'Everyday Athletic · Wide 2E · Anti-Slip', price: 10500, img: '/images/aero-2.jpg' },
-  { sku: 'mayfair-oxford', name: 'Mayfair Cap-Toe Oxford', sub: 'Dress Leather · Cognac Calfskin', price: 18000, img: '/images/mayfair-1.jpg' },
-  { sku: 'metro-court', name: 'Metro Court Low', sub: 'Everyday Casual · Chalk & Sand', price: 13500, img: '/images/court-1.jpg' },
-  { sku: 'kensington-loafer', name: 'Kensington Penny Loafer', sub: 'Dress Suede · Espresso', price: 14000, img: '/images/loafer-1.jpg' },
-  { sku: 'trail-stride', name: 'Ridge Trail Trainer', sub: 'All-Terrain · Wide 2E / 4E', price: 12750, img: '/images/trail-1.jpg' },
+  { sku: 'aero-runner', name: 'Stride Aero Runner', sub: 'Everyday Athletic • Anti-Slip', price: 10500, img: '/images/aero-2.jpg' },
+  { sku: 'mayfair-oxford', name: 'Mayfair Cap-Toe Oxford', sub: 'Dress Leather • Cognac Calfskin', price: 18000, img: '/images/mayfair-1.jpg' },
+  { sku: 'metro-court', name: 'Metro Court Low', sub: 'Everyday Casual • Chalk & Sand', price: 13500, img: '/images/court-1.jpg' },
+  { sku: 'kensington-loafer', name: 'Kensington Penny Loafer', sub: 'Dress Suede • Espresso', price: 14000, img: '/images/loafer-1.jpg' },
+  { sku: 'trail-stride', name: 'Ridge Trail Trainer', sub: 'All-Terrain • Trail Grip', price: 12750, img: '/images/trail-1.jpg' },
 ];
 
 const DEPARTMENTS = [
@@ -73,6 +75,29 @@ export default function HomePage() {
   return (
     <main className="flex-1 overflow-x-hidden">
       <HeroSection slides={data?.hero} />
+
+      <section id="flash-sale-home" className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl pt-gutter-lg">
+        <div className="bg-surface-container-low border border-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <span className="font-label text-label-md text-primary uppercase flex items-center gap-2">
+              <span className="material-symbols-outlined text-[16px]">local_fire_department</span>
+              WINTER SALE • LIVE NOW
+            </span>
+            <h2 className="font-headline text-headline-lg sm:text-display-md-mobile text-on-surface mt-1">{settings.texts?.saleTitle || 'Winter Mega Sale'}</h2>
+            <p className="font-body text-body-md text-on-surface-variant mt-1">{settings.texts?.saleSubtitle || 'Up to 30% OFF on selected formal & athletic styles.'}</p>
+          </div>
+          <Link to="/sale" className="inline-flex items-center gap-2 bg-primary text-on-primary px-gutter-lg py-2.5 rounded font-body text-label-lg hover:bg-secondary transition-colors">
+            <span>Shop Sale</span>
+            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md sm:gap-gutter-lg">
+          {(data?.saleProducts?.length ? data.saleProducts : FALLBACK_SALE_PRODUCTS).slice(0, 4).map((p) => (
+            <ProductCard key={p.sku} product={p} />
+          ))}
+        </div>
+      </section>
+
       <CategoryStrip categories={data?.categories} />
 
       <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl pb-gutter-xl">
@@ -163,9 +188,9 @@ export default function HomePage() {
           <div>
             <span className="font-label text-label-sm text-primary-container flex items-center gap-1.5">
               <span className="material-symbols-outlined text-[16px]">ac_unit</span>
-              WINTER SALE · LIVE NOW
+              WINTER SALE • LIVE NOW
             </span>
-            <h3 className="font-headline text-headline-md mt-1.5">{settings.texts?.saleTitle || 'Winter Mega Sale'} · Up to 30% OFF</h3>
+            <h3 className="font-headline text-headline-md mt-1.5">{settings.texts?.saleTitle || 'Winter Mega Sale'} • Up to 30% OFF</h3>
             <p className="font-body text-body-md text-primary-container mt-1">Visit our dedicated Winter Sale page →</p>
           </div>
           <span className="material-symbols-outlined text-[32px] shrink-0 transition-transform group-hover:translate-x-1">arrow_forward</span>
