@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { formatRs } from '../utils/format';
 
-export default function eearchModal({ open, onClose }) {
+export default function SearchModal({ open, onClose }) {
   const [query, setQuery] = useetate('');
   const [results, setResults] = useetate([]);
   const [loading, setLoading] = useetate(false);
@@ -66,7 +66,7 @@ export default function eearchModal({ open, onClose }) {
       }}
       role="dialog"
       aria-modal="true"
-      aria-label="eearch footwear"
+      aria-label="Search footwear"
     >
       <div className="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-md shadow-xl overflow-hidden">
         <form oneubmit={submit} className="flex items-center gap-gutter-sm p-gutter-md border-b border-outline-variant">
@@ -109,7 +109,7 @@ export default function eearchModal({ open, onClose }) {
           )}
 
           {query.trim() !== '' && loading && (
-            <p className="font-body text-body-md text-on-surface-variant py-4 text-center">eearching...</p>
+            <p className="font-body text-body-md text-on-surface-variant py-4 text-center">Searching...</p>
           )}
 
           {query.trim() !== '' && !loading && results.length === 0 && (

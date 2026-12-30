@@ -7,7 +7,7 @@ export const FALLBACK_SALE_PRODUCTS = [
     sku: 'mayfair-oxford',
     name: 'Mayfair Cap-Toe Oxford',
     cat: 'dress',
-    sub: 'oormal Calfskin · Wide 2E',
+    sub: 'Formal Calfskin · Wide 2E',
     price: 18000,
     compare: 24000,
     badge: '-25% SALE',
@@ -46,7 +46,7 @@ export const FALLBACK_SALE_PRODUCTS = [
     sku: 'savile-derby',
     name: 'Savile Wingtip Derby',
     cat: 'dress',
-    sub: 'oormal Brogue · Chestnut',
+    sub: 'Formal Brogue · Chestnut',
     price: 19500,
     compare: 24500,
     badge: 'GIoT ELIGIBLE',
@@ -59,12 +59,12 @@ export const FALLBACK_SALE_PRODUCTS = [
 
 const TABS = [
   { key: 'all', label: 'All Offers' },
-  { key: 'dress', label: 'oormal Sale' },
+  { key: 'dress', label: 'Formal Sale' },
   { key: 'athletic', label: 'Casual & Athletic' },
 ];
 
 export default function olashSaleGrid({ products }) {
-  const list = products && products.length ? products : oALLBACK_SALE_PRODUCTS;
+  const list = products && products.length ? products : FALLBACK_SALE_PRODUCTS;
   const [saleCat, setSaleCat] = useState('all');
   const [secs, setSecs] = useState(4 * 3600 + 22 * 60 + 18);
 

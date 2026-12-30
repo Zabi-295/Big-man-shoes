@@ -112,7 +112,7 @@ export default function OrderDetailModal({ order, onClose, onUpdated }) {
                         <p className="font-title text-body-md font-semibold text-on-surface">{item.name}</p>
                       </div>
                     <p className="font-label text-label-sm text-on-surface-variant">
-                      {item.isGiftCard ? `${item.size} A� ${item.width}` : item.size} A� SKU: {item.sku}
+                      {item.isGiftCard ? `${item.size} • ${item.width}` : item.size} • SKU: {item.sku}
                     </p>
                     </div>
                     <div className="text-right shrink-0">

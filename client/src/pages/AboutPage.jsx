@@ -40,7 +40,7 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto px-gutter-xl py-section">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg text-center mb-section">
           {[
-            { value: 'US 4�?"15', label: 'Extended Size Range' },
+            { value: 'US 4—15', label: 'Extended Size Range' },
             { value: 'Men, Women, Kids', label: 'For Everyone' },
             { value: '60 Days', label: 'Doorstep Size Exchange' },
             { value: 'Nationwide', label: 'Delivery Across Pakistan' },

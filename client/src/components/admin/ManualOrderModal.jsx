@@ -173,7 +173,7 @@ export default function ManualOrderModal({ products, onClose, onCreated }) {
                   <label className={labelClass}>Product</label>
                   <select value={sku} onChange={(e) => selectProduct(e.target.value)} className={inputClass}>
                     {activeProducts.map((p) => (
-                      <option key={p.sku} value={p.sku}>[{AUDIENCE_LABELS[p.audience] || 'Men'}] {p.name} �?" {formatRs(p.price)}</option>
+                      <option key={p.sku} value={p.sku}>[{AUDIENCE_LABELS[p.audience] || 'Men'}] {p.name} — {formatRs(p.price)}</option>
                     ))}
                   </select>
                 </div>
@@ -215,7 +215,7 @@ export default function ManualOrderModal({ products, onClose, onCreated }) {
                       <div className="min-w-0 flex-1">
                         <p className="font-title text-body-md text-on-surface">{l.name}</p>
                         <p className="font-label text-label-sm text-on-surface-variant">
-                          {l.isGiftCard ? 'E-Gift Card' : l.size} A� {formatRs(l.price)}
+                          {l.isGiftCard ? 'E-Gift Card' : l.size} • {formatRs(l.price)}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5">

@@ -353,7 +353,7 @@ export default function CheckoutPage() {
                     <p className="font-title text-body-md text-on-surface font-semibold">{item.name}</p>
                   </div>
                   <p className="font-label text-label-sm text-on-surface-variant">
-                    {item.isGiftCard ? `${item.size} A� ${item.width}` : item.size} A- {item.qty}
+                    {item.isGiftCard ? `${item.size} • ${item.width}` : item.size} A- {item.qty}
                   </p>
                 </div>
                 {item.isFreeGift ? (
