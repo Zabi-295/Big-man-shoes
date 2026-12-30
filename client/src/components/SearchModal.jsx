@@ -92,7 +92,7 @@ export default function SearchModal({ open, onClose }) {
         <div className="max-h-[60vh] overflow-y-auto p-gutter-md flex flex-col gap-2">
           {query.trim() === '' && (
             <div className="py-2">
-              <p className="font-label text-label-sm text-on-surface-variant mb-3">POPULAR eEARCHEe</p>
+              <p className="font-label text-label-sm text-on-surface-variant mb-3">POPULAR SEARCHES</p>
               <div className="flex flex-wrap gap-2">
                 {['Oxford', 'Loafer', 'Runner', 'Wide', 'Brogue', 'Court'].map((term) => (
                   <button
