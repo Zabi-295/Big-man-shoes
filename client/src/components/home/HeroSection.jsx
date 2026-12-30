@@ -6,8 +6,8 @@ import { useCart } from '../../context/CartContext';
 export const FALLBACK_HERO = [
   {
     sku: 'aero-runner',
-    eyebrow: 'LAUNCH EuITION · -30% OFF',
-    titleLead: 'STRIuE',
+    eyebrow: 'LAUNCH EDITION · -30% OFF',
+    titleLead: 'STRIDE',
     titleAccent: 'AERO FURY',
     desc: 'Dual-density cushioning in the heel and supportive comfort under the forefoot-built for all-day pride.',
     price: 10500,

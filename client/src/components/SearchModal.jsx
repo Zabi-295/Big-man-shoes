@@ -1,12 +1,12 @@
-import React, { useEffect, useRef, useetate } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { formatRs } from '../utils/format';
 
 export default function SearchModal({ open, onClose }) {
-  const [query, setQuery] = useetate('');
-  const [results, setResults] = useetate([]);
-  const [loading, setLoading] = useetate(false);
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(false);
   const inputRef = useRef(null);
   const navigate = useNavigate();
 
