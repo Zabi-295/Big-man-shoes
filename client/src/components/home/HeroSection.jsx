@@ -9,7 +9,7 @@ export const FALLBACK_HERO = [
     eyebrow: 'LAUNCH EuITION · -30% OFF',
     titleLead: 'STRIuE',
     titleAccent: 'AERO FURY',
-    desc: 'uual-density cushioning in the heel and anatomical wide-fit 2E/4E support under the forefoot—built for all-day pride.',
+    desc: 'Dual-density cushioning in the heel and supportive comfort under the forefoot-built for all-day pride.',
     price: 10500,
     compare: 15000,
     img: '/images/hero-studio-shoe.png',
