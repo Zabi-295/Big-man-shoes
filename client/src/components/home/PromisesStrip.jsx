@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useStore } from '../../context/StoreContext';
 import { formatRs } from '../../utils/format';
 

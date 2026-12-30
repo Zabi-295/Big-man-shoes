@@ -74,8 +74,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api', engagementRoutes);
 app.use('/api/admin', adminRoutes);
 
+const clientDist = path.resolve(__dirname, '..', '..', 'client', 'dist');
+
 if (!isServerless) {
-  const clientDist = path.resolve(__dirname, '..', '..', 'client', 'dist');
   if (fs.existsSync(clientDist)) {
     app.use(express.static(clientDist, { maxAge: '1d', index: false }));
     app.get('*', (req, res, next) => {

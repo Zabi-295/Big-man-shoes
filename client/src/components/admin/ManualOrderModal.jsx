@@ -38,7 +38,7 @@ export default function ManualOrderModal({ products, onClose, onCreated }) {
     setLines((prev) => [
       ...prev,
       {
-        key: `${selectedProduct.sku}-${size}-${width}-${Date.now()}`,
+        key: `${selectedProduct.sku}-${size}-${Date.now()}`,
         sku: selectedProduct.sku,
         name: selectedProduct.name,
         price: Number(selectedProduct.price),
