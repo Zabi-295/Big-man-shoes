@@ -83,21 +83,21 @@ export default function OrdersBoard({ orders, loading, onStatusChange, onOpenOrd
 
   return (
     <div className="space-y-gutter-md" data-testid="orders-panel">
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div className="bg-white rounded-xl border border-black/5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-headline text-headline-md text-on-surface">Orders Board</h2>
-            <p className="font-body text-body-md text-on-surface-variant">Drag &amp; drop order cards between status columns, or use the status dropdown.</p>
+            <h2 className="text-[22px] font-semibold tracking-tight text-on-surface leading-tight">Orders</h2>
+            <p className="font-body text-body-md text-on-surface-variant mt-0.5">Drag &amp; drop order cards between status columns, or use the status dropdown.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               data-testid="new-manual-order-btn"
               onClick={onNewManual}
-              className="px-gutter-md py-2 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary inline-flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-lg bg-primary text-on-primary text-[13px] font-semibold hover:bg-secondary inline-flex items-center gap-1.5 shadow-sm"
             >
               <span className="material-symbols-outlined text-[18px]">add</span>
-              Manual Order
+              Create order
             </button>
             <div className="inline-flex rounded border border-outline-variant overflow-hidden">
               <button

@@ -141,9 +141,9 @@ export default function LogoTextsPanel({ notify }) {
 
   return (
     <form onSubmit={handleSave} className="space-y-gutter-lg" data-testid="logo-texts-panel">
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md sticky top-0 z-20 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-white border border-black/5 rounded-xl p-4 sticky top-[76px] z-20 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-headline text-headline-md text-on-surface">Logo, Store Details &amp; All Website Texts</h2>
+          <h2 className="text-[22px] font-semibold tracking-tight text-on-surface leading-tight">Logo, Store Details &amp; All Website Texts</h2>
           <p className="font-body text-body-md text-on-surface-variant">Every change applies immediately across Header, Footer, Home, Mens, Ladies, Kids, Sale, Gifts &amp; Checkout after saving.</p>
         </div>
         <div className="flex flex-wrap gap-2">

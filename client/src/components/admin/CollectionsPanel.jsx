@@ -163,14 +163,14 @@ export default function CollectionsPanel({ products, notify }) {
 
   return (
     <div className="space-y-gutter-lg" data-testid="collections-panel">
-      <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-headline text-headline-md text-on-surface">New &amp; Existing Collections</h2>
-          <p className="font-body text-body-md text-on-surface-variant">Collections appear on the Home page and have their own page at /collection/slug.</p>
+          <h2 className="text-[22px] font-semibold tracking-tight text-on-surface leading-tight">Collections</h2>
+          <p className="font-body text-body-md text-on-surface-variant mt-0.5">Collections appear on the Home page and have their own page at /collection/slug.</p>
         </div>
-        <button type="button" onClick={startNew} className="px-gutter-md py-2 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary inline-flex items-center gap-1.5" data-testid="new-collection-btn">
+        <button type="button" onClick={startNew} className="px-4 py-2.5 rounded-lg bg-primary text-on-primary text-[13px] font-semibold hover:bg-secondary inline-flex items-center gap-1.5 shadow-sm" data-testid="new-collection-btn">
           <span className="material-symbols-outlined text-[18px]">add</span>
-          New Collection
+          Create collection
         </button>
       </div>
 

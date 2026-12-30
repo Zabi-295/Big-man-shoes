@@ -68,6 +68,12 @@ function countShoePairs(list) {
   return list.reduce((sum, i) => sum + (i.isGiftCard || i.isFreeGift ? 0 : i.qty), 0);
 }
 
+function getTieredGiftCount(shoePairs) {
+  if (shoePairs >= 4) return 3;
+  if (shoePairs >= 3) return 2;
+  return 0;
+}
+
 export function lineKey(item) {
   if (item.isGiftCard || item.isFreeGift) return item.sku;
   return `${item.sku}|${item.size}|${item.width}`;
@@ -102,7 +108,9 @@ export function CartProvider({ children }) {
     toastTimer.current = setTimeout(() => setToast(null), 3400);
   }, []);
 
-  const giftQualified = giftEnabled && countShoePairs(items) >= requiredPairs;
+  const shoePairs = countShoePairs(items);
+  const tieredGiftCount = getTieredGiftCount(shoePairs);
+  const giftQualified = giftEnabled && shoePairs >= 3;
   const shouldHaveGifts = giftQualified && (mode === 'both' || benefitChoice === 'gift');
   const allowPromoNow = !shouldHaveGifts || mode === 'both';
 
@@ -110,23 +118,38 @@ export function CartProvider({ children }) {
     setItems((prev) => {
       const nonGifts = prev.filter((i) => !i.isFreeGift);
       const gifts = prev.filter((i) => i.isFreeGift);
+      const targetGiftCount = tieredGiftCount;
       if (shouldHaveGifts) {
         const hasExactGifts =
           gifts.length === FREE_GIFT_ITEMS.length && FREE_GIFT_ITEMS.every((g) => gifts.some((i) => i.sku === g.sku));
-        if (hasExactGifts) return prev;
-        return [...nonGifts, ...FREE_GIFT_ITEMS.map((g) => ({ ...g }))];
+        if (hasExactGifts && gifts.length === targetGiftCount) return prev;
+        if (gifts.length < targetGiftCount) {
+          const giftsToAdd = FREE_GIFT_ITEMS.slice(0, targetGiftCount).map((g) => ({ ...g }));
+          const existingSkuSet = new Set(gifts.map((i) => i.sku));
+          const giftsActuallyToAdd = giftsToAdd.filter((g) => !existingSkuSet.has(g.sku));
+          return [...nonGifts, ...giftsActuallyToAdd];
+        }
+        if (gifts.length > targetGiftCount) {
+          const filteredGifts = gifts.filter((g) => FREE_GIFT_ITEMS.some((fg) => fg.sku === g.sku));
+          return [...nonGifts, ...filteredGifts.slice(0, targetGiftCount)];
+        }
+        return prev;
       }
-      if (gifts.length === 0) return prev;
-      return nonGifts;
+      if (gifts.length > 0) {
+        const giftsToRemove = gifts.slice(targetGiftCount);
+        return nonGifts.concat(giftsToRemove.map((g) => ({ ...g })).filter((g) => !gifts.some((fg) => fg.sku === g.sku)));
+      }
+      return prev;
     });
-  }, [shouldHaveGifts]);
+  }, [shouldHaveGifts, tieredGiftCount]);
 
   useEffect(() => {
     if (shouldHaveGifts && !wasGiftAddedRef.current) {
-      notify('Free Gift Trio unlocked! Socks, Insole & Shiner added FREE to your bag.');
+      const giftNames = tieredGiftCount === 3 ? 'Socks, Insole & Shiner' : tieredGiftCount === 2 ? 'Socks & Insole' : '';
+      notify(`Free Gift ${tieredGiftCount > 0 ? 'Pair' : ''} ${tieredGiftCount} unlocked! ${giftNames} added FREE to your bag.`);
     }
     wasGiftAddedRef.current = shouldHaveGifts;
-  }, [shouldHaveGifts, notify]);
+  }, [shouldHaveGifts, tieredGiftCount, notify]);
 
   useEffect(() => {
     try {
@@ -321,8 +344,8 @@ export function CartProvider({ children }) {
           : settings.deliveryFee;
     const total = Math.max(0, subtotal - discount + shippingFee);
     const giftBoxIncluded = shouldHaveGifts;
-    const giftBoxProgress = Math.min(100, Math.round((shoePairs / requiredPairs) * 100));
-    const shoePairsNeeded = Math.max(0, requiredPairs - shoePairs);
+    const giftBoxProgress = Math.min(100, Math.round((shoePairs / (tieredGiftCount + 1)) * 100));
+    const shoePairsNeeded = tieredGiftCount === 3 ? Math.max(0, 4 - shoePairs) : tieredGiftCount === 2 ? Math.max(0, 3 - shoePairs) : Math.max(0, 2 - shoePairs);
     return {
       count,
       subtotal,

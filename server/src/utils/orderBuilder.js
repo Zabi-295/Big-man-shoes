@@ -143,8 +143,8 @@ async function createOrderRecord(input = {}) {
 
   const shoePairs = orderItems.reduce((sum, item) => sum + (item.isGiftCard ? 0 : item.qty), 0);
   const giftsEnabled = settings.giftEnabled !== false;
-  const requiredPairs = settings.freeGiftPairsRequired || 2;
-  const giftQualified = giftsEnabled && shoePairs >= requiredPairs;
+  const giftTierCount = !giftsEnabled ? 0 : shoePairs >= 4 ? 3 : shoePairs >= 3 ? 2 : 0;
+  const giftQualified = giftTierCount > 0;
   const mode = settings.promoGiftMode || 'either';
   const requestedChoice = benefitChoice === 'promo' ? 'promo' : 'gift';
 
@@ -162,7 +162,7 @@ async function createOrderRecord(input = {}) {
   }
 
   if (giveGifts) {
-    orderItems.push(...getFreeGiftItems());
+    orderItems.push(...getFreeGiftItems().slice(0, giftTierCount));
     effectiveBenefit = 'gift';
   } else {
     effectiveBenefit = allowPromo ? 'promo' : 'gift';

@@ -69,7 +69,7 @@ export default function App() {
           path="/admin"
           element={
             <ProtectedRoute>
-              <AdminDashboardPage />
+              <AdminDashboardPage activeTab="overview" />
             </ProtectedRoute>
           }
         />

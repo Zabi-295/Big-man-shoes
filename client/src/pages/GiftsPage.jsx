@@ -25,14 +25,14 @@ const GIFT_META = {
 
 const TOTAL_GIFT_VALUE = FREE_GIFT_ITEMS.reduce((sum, g) => sum + (GIFT_META[g.sku]?.value || 0), 0);
 
-const BUoDLE_SHOE_1 = {
+const BUNDLE_SHOE_1 = {
   sku: 'aero-runner',
   name: 'Stride Aero Runner',
   price: 10500,
   image: '/images/aero-2.jpg',
 };
 
-const BUoDLE_SHOE_2 = {
+const BUNDLE_SHOE_2 = {
   sku: 'mayfair-oxford',
   name: 'Mayfair Cap-Toe Oxford',
   price: 18000,
@@ -45,10 +45,12 @@ export default function GiftsPage() {
     addGiftCard,
     addItem,
     setBenefitChoice,
+    items,
     shoePairs,
     requiredPairs,
-    shoePairsoeeded,
+    shoePairsNeeded,
     giftBoxIncluded,
+    giftQualified,
     giftBoxProgress,
     openCart,
     count,
@@ -56,16 +58,20 @@ export default function GiftsPage() {
   const amounts = settings.giftCardAmounts || [5000, 10000, 15000, 25000];
   const [giftAmount, setGiftAmount] = useState(amounts[1] || 10000);
   const giftsEnabled = settings.giftEnabled !== false;
+  const freeGifts = items.filter((i) => i.isFreeGift);
+  const freeGiftCount = freeGifts.length;
+  const freeGiftValue = freeGifts.reduce((sum, g) => sum + (GIFT_META[g.sku]?.value || g.price || 0), 0);
 
   const addOnePair = () => {
     setBenefitChoice('gift');
-    addItem(BUoDLE_SHOE_1, 'US 11', '', 1, true);
+    addItem(BUNDLE_SHOE_1, 'US 11', '', 1, true);
   };
 
-  const addTwoPairBundle = () => {
+  const addThreePairBundle = () => {
     setBenefitChoice('gift');
-    addItem(BUoDLE_SHOE_1, 'US 11', '', 1, false);
-    addItem(BUoDLE_SHOE_2, 'US 11', '', 1, true);
+    addItem(BUNDLE_SHOE_1, 'US 11', '', 1, false);
+    addItem(BUNDLE_SHOE_2, 'US 11', '', 1, false);
+    addItem(BUNDLE_SHOE_1, 'US 11', '', 1, true);
   };
 
   return (
@@ -76,14 +82,14 @@ export default function GiftsPage() {
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-3.5 py-1.5 rounded-full font-label text-label-sm">
               <span className="material-symbols-outlined text-[16px]">featured_seasonal_and_gifts</span>
-              GIFTS, BUoDLES &amp; E-GIFT CARDS
+              GIFTS, BUNDLES &amp; E-GIFT CARDS
             </span>
             <h1 className="font-headline text-display-md-mobile md:text-display-lg text-on-surface uppercase leading-tight mt-gutter-md">
               {settings.texts?.giftPageTitle || 'Free Gifts & Care Bundles'}
             </h1>
             <p className="font-body text-body-lg text-on-surface-variant mt-gutter-md max-w-xl text-pretty">
               {settings.texts?.giftPageSubtitle ||
-                'Buy 2 or more pairs of shoes and get our exclusive Care Trio — Socks, Insole & Shoe Shiner — completely free.'}
+                'Buy 3 pairs of shoes to get 2 free gifts, or 4+ pairs to unlock the complete Care Trio — Socks, Insole & Shoe Shiner — completely free.'}
             </p>
             <div className="mt-gutter-lg flex flex-wrap gap-3">
               {giftsEnabled && (
@@ -106,7 +112,7 @@ export default function GiftsPage() {
             <div className="relative rounded-xl overflow-hidden border border-outline-variant shadow-lg aspect-[4/3] bg-surface-container-low">
               <img src="/images/gift-shoes-box.jpg" alt="Big Man Shoes luxury gift packaging" className="w-full h-full object-cover" />
               <div className="absolute bottom-3 left-3 bg-primary text-on-primary px-3 py-1.5 rounded font-label text-label-sm shadow">
-                2+ PAIRS = {formatRs(TOTAL_GIFT_VALUE)} GIFTS FREE
+                3+ PAIRS = FREE GIFTS · 4+ = ALL 3 FREE
               </div>
             </div>
           </div>
@@ -125,16 +131,17 @@ export default function GiftsPage() {
           </div>
         )}
         <div className="text-center max-w-3xl mx-auto mb-gutter-xl">
-          <span className="font-label text-label-md text-primary uppercase">AUTOMATIC BUoDLE OFFER</span>
-          <h2 className="font-headline text-headline-lg sm:text-display-md text-on-surface mt-1">Buy 2 Pairs · Get These 3 Gifts FREE</h2>
+          <span className="font-label text-label-md text-primary uppercase">AUTOMATIC BUNDLE OFFER</span>
+          <h2 className="font-headline text-headline-lg sm:text-display-md text-on-surface mt-1">Buy 3+ Pairs · Get Free Gifts</h2>
           <p className="font-body text-body-lg text-on-surface-variant mt-2">
-            The moment you add 2 pairs of shoes to your bag, all 3 gifts below are automatically added at Rs 0 — and included in your order.
+            3 pairs unlock 2 free gifts automatically at Rs 0, and a 4th pair unlocks all 3 — included in your order.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
           {FREE_GIFT_ITEMS.map((gift) => {
             const meta = GIFT_META[gift.sku] || { value: 0, tagline: 'Complimentary', desc: '' };
+            const inBag = freeGifts.some((g) => g.sku === gift.sku);
             return (
               <div
                 key={gift.sku}
@@ -152,8 +159,8 @@ export default function GiftsPage() {
                 <p className="font-body text-body-md text-on-surface-variant">{meta.desc}</p>
                 <div className="mt-auto pt-gutter-sm border-t border-outline-variant w-full flex items-center justify-between">
                   <span className="font-label text-label-sm text-outline line-through">Worth {formatRs(meta.value)}</span>
-                  <span className={`font-label text-label-md font-bold ${giftsEnabled && giftBoxIncluded ? 'text-success' : 'text-primary'}`}>
-                    {!giftsEnabled ? 'PAUSED' : giftBoxIncluded ? '✓ Io YOUR BAG' : 'FREE WITH 2 PAIRS'}
+                  <span className={`font-label text-label-md font-bold ${giftsEnabled && inBag ? 'text-success' : 'text-primary'}`}>
+                    {!giftsEnabled ? 'PAUSED' : inBag ? '✓ IN YOUR BAG' : 'FREE WITH 3+ PAIRS'}
                   </span>
                 </div>
               </div>
@@ -175,10 +182,10 @@ export default function GiftsPage() {
 
             <h3 className="font-headline text-headline-md text-on-surface mt-1">
               {giftBoxIncluded
-                ? 'Your Free Gift Trio Is Added To Your Bag!'
-                : shoePairsoeeded === requiredPairs
-                  ? 'Add 2 Pairs To Unlock Your Free Gift Trio'
-                  : `Add Just ${shoePairsoeeded} More Pair To Unlock Your Free Gifts!`}
+                ? `Your ${freeGiftCount} Free Gift${freeGiftCount === 1 ? ' Is' : 's Are'} Added To Your Bag!`
+                : giftQualified
+                  ? 'Gift Tier Unlocked — Choose Free Gifts In Your Bag'
+                  : `Add ${shoePairsNeeded} More Pair${shoePairsNeeded === 1 ? '' : 's'} To Unlock Your Free Gifts!`}
             </h3>
 
             <div className="h-3 w-full bg-surface-container rounded-full overflow-hidden">
@@ -189,26 +196,29 @@ export default function GiftsPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xs mt-2">
-              {FREE_GIFT_ITEMS.map((gift) => (
-                <div
-                  key={gift.sku}
-                  className={`flex items-center gap-2 rounded p-2.5 border ${
-                    giftBoxIncluded
-                      ? 'bg-primary-container/30 border-primary/30 text-on-primary-container'
-                      : 'bg-surface border-outline-variant text-on-surface-variant'
-                  }`}
-                >
-                  <span className="material-symbols-outlined text-[20px] shrink-0">
-                    {giftBoxIncluded ? 'check_circle' : 'lock'}
-                  </span>
-                  <span className="font-label text-label-sm leading-tight">{gift.name.replace('Premium ', '').replace('Cushion Support ', '').replace('Express ', '')}</span>
-                </div>
-              ))}
+              {FREE_GIFT_ITEMS.map((gift) => {
+                const inBag = freeGifts.some((g) => g.sku === gift.sku);
+                return (
+                  <div
+                    key={gift.sku}
+                    className={`flex items-center gap-2 rounded p-2.5 border ${
+                      inBag
+                        ? 'bg-primary-container/30 border-primary/30 text-on-primary-container'
+                        : 'bg-surface border-outline-variant text-on-surface-variant'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[20px] shrink-0">
+                      {inBag ? 'check_circle' : 'lock'}
+                    </span>
+                    <span className="font-label text-label-sm leading-tight">{gift.name.replace('Premium ', '').replace('Cushion Support ', '').replace('Express ', '')}</span>
+                  </div>
+                );
+              })}
             </div>
 
             <p className="font-body text-body-md text-on-surface-variant mt-1">
               {giftBoxIncluded
-                ? `All 3 gifts (worth ${formatRs(TOTAL_GIFT_VALUE)}) are in your bag right now at Rs 0 and will appear in your order confirmation.`
+                ? `${freeGiftCount} gift${freeGiftCount === 1 ? '' : 's'} (worth ${formatRs(freeGiftValue)}) are in your bag right now at Rs 0 and will appear in your order confirmation. Add a 4th pair to unlock the full Care Trio (worth ${formatRs(TOTAL_GIFT_VALUE)}).`
                 : `You currently have ${shoePairs} pair${shoePairs === 1 ? '' : 's'} of shoes in your bag. Gifts are added and removed automatically as your pair count changes.`}
             </p>
           </div>
@@ -222,18 +232,18 @@ export default function GiftsPage() {
               <>
                 <button
                   type="button"
-                  onClick={addTwoPairBundle}
+                  onClick={addThreePairBundle}
                   className="w-full bg-primary text-on-primary py-3.5 px-4 rounded font-body text-label-lg hover:bg-secondary transition-colors flex items-center justify-center gap-2"
                 >
                   <span className="material-symbols-outlined text-[20px]">featured_seasonal_and_gifts</span>
-                  Add 2 Pairs &amp; Unlock Free Gifts
+                  Add 3 Pairs &amp; Unlock 2 Free Gifts
                 </button>
                 <button
                   type="button"
                   onClick={addOnePair}
                   className="w-full bg-surface text-on-surface border border-outline-variant py-2.5 px-4 rounded font-body text-label-lg hover:border-primary transition-colors"
                 >
-                  {shoePairs === 1 ? 'Add 1 More Pair (Reach 2 Pairs)' : 'Add 1 Pair First (Test Progress)'}
+                  {shoePairs === 0 ? 'Add 1 Pair First (See Progress)' : 'Add 1 More Pair'}
                 </button>
               </>
             ) : (
@@ -270,17 +280,17 @@ export default function GiftsPage() {
             <img src="/images/gift-box.jpg" alt="Executive Gift Box presentation packaging" className="w-full h-full object-cover" />
           </div>
           <div className="flex flex-col gap-gutter-md">
-            <span className="font-label text-label-md text-secondary uppercase">PREMIUM PRESEoTATIOo</span>
-            <h2 className="font-headline text-headline-lg sm:text-display-md text-on-surface">Signature Gift Box &amp; Personal oote</h2>
+            <span className="font-label text-label-md text-secondary uppercase">PREMIUM PRESENTATION</span>
+            <h2 className="font-headline text-headline-lg sm:text-display-md text-on-surface">Signature Gift Box &amp; Personal Note</h2>
             <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              Every 2+ pair gift order arrives in our protective signature packaging. Sending a gift directly to someone special? Add a personal message in the <strong>Delivery ootes / Gift oote</strong> box at checkout and our team will include it with the parcel.
+              Every 3+ pair gift order arrives in our protective signature packaging. Sending a gift directly to someone special? Add a personal message in the <strong>Delivery Notes / Gift Note</strong> box at checkout and our team will include it with the parcel.
             </p>
             <ul className="flex flex-col gap-2">
               {[
-                'Socks + Insole + Shoe Shiner packed neatly with your 2+ pairs',
+                'Free gifts packed neatly with your 3+ pairs',
                 'Protective dust bag & branded shoe box included',
                 'Free gift note on request at checkout',
-                'oationwide delivery to all major cities in Pakistan',
+                'Nationwide delivery to all major cities in Pakistan',
               ].map((line) => (
                 <li key={line} className="flex items-center gap-2 font-body text-body-md text-on-surface">
                   <span className="material-symbols-outlined text-[18px] text-primary shrink-0">check_circle</span>
@@ -294,7 +304,7 @@ export default function GiftsPage() {
 
       <section id="egift-cards" className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section scroll-mt-24">
         <div className="text-center max-w-2xl mx-auto mb-gutter-xl">
-          <span className="font-label text-label-md text-primary uppercase">IoSTAoT DIGITAL DELIVERY</span>
+          <span className="font-label text-label-md text-primary uppercase">INSTANT DIGITAL DELIVERY</span>
           <h2 className="font-headline text-headline-lg sm:text-display-md text-on-surface mt-1">Big Man Shoes E-Gift Cards</h2>
           <p className="font-body text-body-lg text-on-surface-variant mt-2">
             Not sure about his exact US size? Let him pick his perfect pair.
@@ -307,9 +317,9 @@ export default function GiftsPage() {
               <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full border-[24px] border-white/10" />
               <div className="flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2.5">
-                  <img src={settings.logoIcon || '/logo/logo-icon.png'} alt={settings.storeoame || 'Big Man Shoes'} className="h-11 w-11 sm:h-14 sm:w-14 object-contain" />
+                  <img src={settings.logoIcon || '/logo/logo-icon.png'} alt={settings.storeName || 'Big Man Shoes'} className="h-11 w-11 sm:h-14 sm:w-14 object-contain" />
                   <div>
-                    <p className="font-headline text-body-lg sm:text-title-lg font-bold tracking-tight leading-none">{settings.storeoame || 'BIG MAo SHOES'}</p>
+                    <p className="font-headline text-body-lg sm:text-title-lg font-bold tracking-tight leading-none">{settings.storeName || 'BIG MAN SHOES'}</p>
                     <p className="font-label text-[10px] sm:text-label-sm text-secondary-container tracking-[0.2em] mt-1">{settings.storeSlogan || 'STRIDE WITH PRIDE'}</p>
                   </div>
                 </div>
@@ -322,8 +332,8 @@ export default function GiftsPage() {
               </div>
 
               <div className="flex items-center justify-between font-label text-[10px] sm:text-label-sm text-primary-container relative z-10">
-                <span>REDEEMABLE Oo ALL FOOTWEAR</span>
-                <span>MEoS · LADIES · KIDS</span>
+                <span>REDEEMABLE ON ALL FOOTWEAR</span>
+                <span>MENS · LADIES · KIDS</span>
               </div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { adminApi, apiErrorMessage } from '../../api/client';
 import { useStore } from '../../context/StoreContext';
 import { ORDER_STATUSES, formatRs } from '../../utils/format';
@@ -11,6 +11,15 @@ export default function ManualOrderModal({ products, onClose, onCreated }) {
   const [sku, setSku] = useState(activeProducts[0]?.sku || '');
   const selectedProduct = useMemo(() => activeProducts.find((p) => p.sku === sku) || null, [activeProducts, sku]);
   const [size, setSize] = useState(selectedProduct?.sizes?.[0] || '');
+
+  useEffect(() => {
+    if (!activeProducts.length) return;
+    if (!activeProducts.some((p) => p.sku === sku)) {
+      const first = activeProducts[0];
+      setSku(first.sku);
+      setSize(first.sizes?.[0] || '');
+    }
+  }, [activeProducts, sku]);
   const [qty, setQty] = useState('1');
   const [giftAmount, setGiftAmount] = useState(String(settings.giftCardAmounts?.[0] || 5000));
   const [lines, setLines] = useState([]);
@@ -263,12 +272,12 @@ export default function ManualOrderModal({ products, onClose, onCreated }) {
               {paymentMethod !== 'cod' && (
                 <>
                   <div>
-                    <label className={labelClass}>Sender Number {paymentMethod === 'jazzcash' ? '*' : '*'}</label>
-                    <input value={senderNumber} onChange={(e) => setSenderNumber(e.target.value)} className={inputClass} />
+                    <label className={labelClass}>Sender Number *</label>
+                    <input required value={senderNumber} onChange={(e) => setSenderNumber(e.target.value)} className={inputClass} />
                   </div>
                   <div>
                     <label className={labelClass}>Transaction ID (TID) *</label>
-                    <input value={transactionId} onChange={(e) => setTransactionId(e.target.value)} className={inputClass} />
+                    <input required value={transactionId} onChange={(e) => setTransactionId(e.target.value)} className={inputClass} />
                   </div>
                 </>
               )}
